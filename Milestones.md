@@ -1,1 +1,1 @@
-![Milestones-PHCC_proj](https://user-images.githubusercontent.com/49316983/111380329-30ea7e80-8672-11eb-868a-2ca8351a161f.png)
+![image](https://user-images.githubusercontent.com/49316983/111380638-9dfe1400-8672-11eb-9bb0-8acd828fc24d.png)
