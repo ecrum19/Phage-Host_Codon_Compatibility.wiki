@@ -6,7 +6,11 @@ Produce statics that describe the relationship between host codon bias and the p
 
 3. Output phage-host codon correspondence calculations representative of the similarity or difference between the phage and host codon bias statistics. 
 
- 
+### Existing Bacteria Codon Bias Tool
+
+Our phage-host codon compatibility pipeline is built as an additional feature to the existing tool listed above, therefore, all dependencies listed for the original tool are also required for our pipeline.
+
+Existing tool details: https://github.com/BrianDehlinger/DCB-Dynamic-Codon-Biaser.git
 
 ### Proposed Solution
 **User Inputs:**
@@ -38,10 +42,10 @@ Produce statics that describe the relationship between host codon bias and the p
     Pandas: https://pandas.pydata.org/
     NumPy: https://www.numpy.org/
     Prodigal: https://github.com/hyattpd/Prodigal/wiki/installation (prokaryotic protein-coding gene prediction)
-    flask: http://flask.pocoo.org/ (online interface)
-    BeautifulSoup4: https://www.crummy.com/software/BeautifulSoup/bs4/doc/#installing-beautiful-soup (online interface)
-    flask-bootstrap installable via pip3 install flask-bootstrap (online interface)
-    requests module installable via pip3 install requests (online interface)
+    BeautifulSoup4: https://www.crummy.com/software/BeautifulSoup/bs4/doc/#installing-beautiful-soup (tool used for CDS fasta file fetching)
+    flask: http://flask.pocoo.org/ (used to integrate tool with online interface)
+    flask-bootstrap installable via pip3 install flask-bootstrap (used to integrate tool with online interface)
+    requests module installable via pip3 install requests (used to integrate tool with online interface)
 
 
 
@@ -103,5 +107,5 @@ Option 2:
 
     Output format:
         Correlation of codon bias of all phage genes (Pearson correlation coefficient) 
-        Phage gene, percent of codons that are different than host bias, ...
+        Phage gene, percent of codons that are similar to host bias, ... (other statistics we have yet to decide)
     Return: out.txt containing info above
