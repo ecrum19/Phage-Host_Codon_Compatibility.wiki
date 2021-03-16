@@ -1,0 +1,107 @@
+### Goals
+Produce statics that describe the relationship between host codon bias and the phage codon bias: 
+1. Produce bacterial HEG codon bias data of a designated bacterial genome using the existing [Bacteria Codon Bias web tool](http://www.cbdb.info/). 
+
+2. Produce phage codon bias statistics for a designated phage genome that mirror those produced previously for a designated bacterial genome. 
+
+3. Output phage-host codon correspondence calculations representative of the similarity or difference between the phage and host codon bias statistics. 
+
+ 
+
+### Proposed Solution
+**User Inputs:**
+* Bacterial Nucleotide/Assembly NCBI Database Accession
+* Phage Nucleotide/Assembly NCBI Database Accession
+
+**Workflow Overview:**
+
+![image](https://user-images.githubusercontent.com/49316983/110863593-8562b800-8286-11eb-82eb-59b38f196df6.png)
+
+**Pipeline Steps:**
+1. Pull the fasta CDS nucleotide sequence of the designated bacteria and phage from NCBI 
+2. Run the bacterial genome through the existing [Bacteria Codon Bias web tool](http://www.cbdb.info/))
+3. Calculate each phage gene's codon bias
+4. Compare global phage and bacterial codon biases via Pearson Correlation Coefficient:
+
+> ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/435a23c499a2450f0752112e69a9b808336a7cce)
+
+6. Output calculation results into a .txt file
+
+
+### Dependencies:
+
+**Linux OS**
+
+**Python3 with:**
+
+    Biopython: https://biopython.org/
+    Pandas: https://pandas.pydata.org/
+    NumPy: https://www.numpy.org/
+    Prodigal: https://github.com/hyattpd/Prodigal/wiki/installation (prokaryotic protein-coding gene prediction)
+    flask: http://flask.pocoo.org/ (online interface)
+    BeautifulSoup4: https://www.crummy.com/software/BeautifulSoup/bs4/doc/#installing-beautiful-soup (online interface)
+    flask-bootstrap installable via pip3 install flask-bootstrap (online interface)
+    requests module installable via pip3 install requests (online interface)
+
+
+
+### Specific Stepwise Pipeline Plan 
+
+**User inputs:**
+
+Option 1:
+
+    Flag: bacterial codon bias only 
+    Arg: bacterial genome file or accession 
+
+Option 2:
+
+    Flag: phage and bacterial bias correlation 
+    Args: bacterial genome file or accession + phage genome file or accession 
+
+
+**Method (Obtaining + Trimming phage input genome):**
+
+    Obtain phage genome via biopython Entrez.fetch() -- (if accession input) 
+        Read in fasta – if seq file 
+        Parse CDS fasta and separate into a list of genes containing the gene ID and DNA seq 
+    Return: List of genes 
+
+
+**Method (Calculate Bacteria Codon Bias):** 
+
+    Already implemented in existing Bacteria Codon Bias tool:
+        For each HEG, determine codon presence and store in dictionary 
+        For all genes, determine codon presence and store in dictionary 
+        Determine the codon bias within the HEGs (using the two stats) 
+    Return: bacteria codon frequency dictionary 
+
+ 
+**Method (Compare phage codon frequencies to host’s HEG codon frequencies):** 
+
+    Phage codon frequency:
+        For each phage CDS, determine codon presence and store in dictionary 
+    Return: phage codon frequency dictionary 
+ 
+    Comparison to bacterial HEG codon frequency:
+        Compare phage codon frequency to bacterial HEG frequencies 
+    Return: (data structure containing differences) 
+
+ 
+**Method (Calculate various statistics about codon correlations):**
+
+    Calculate the relative codon frequency of each phage gene compared to overall codon bias of host:
+    Return: dictionary of {gene ID: stat} 
+
+    Calculate global codon bias correlation between host HEGs and phage genes:
+        Compare the two dictionaries of codon frequency 
+        Pearson correlation coefficient 
+    Return: stat 
+
+
+**Method (Output statistics):**
+
+    Output format:
+        Correlation of codon bias of all phage genes (Pearson correlation coefficient) 
+        Phage gene, percent of codons that are different than host bias, ...
+    Return: out.txt containing info above
