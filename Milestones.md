@@ -1,1 +1,1 @@
-[Milestones-PHCC_proj.pdf](https://github.com/ecrum19/Phage-Host_Codon_Compatibility/files/6152232/Milestones-PHCC_proj.pdf)
+![Milestones-PHCC_proj](https://user-images.githubusercontent.com/49316983/111380329-30ea7e80-8672-11eb-868a-2ca8351a161f.png)
