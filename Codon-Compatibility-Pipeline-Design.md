@@ -19,7 +19,7 @@ Existing tool details: https://github.com/BrianDehlinger/DCB-Dynamic-Codon-Biase
 
 **Workflow Overview:**
 
-![image](https://user-images.githubusercontent.com/49316983/110863593-8562b800-8286-11eb-82eb-59b38f196df6.png)
+![PHCC_workFlow](https://user-images.githubusercontent.com/49316983/112046986-ae066f80-8b1a-11eb-8250-fca86352af6b.png)
 
 **Pipeline Steps:**
 1. Pull the fasta CDS nucleotide sequence of the designated bacteria and phage from NCBI 
