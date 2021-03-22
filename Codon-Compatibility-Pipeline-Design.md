@@ -84,7 +84,7 @@ Option 2:
 **Method (Compare phage codon frequencies to host’s HEG codon frequencies):** 
 
     Phage codon frequency:
-        For each phage CDS, determine codon presence and store in dictionary 
+        For each phage CDS, determine codon frequencies and store in dictionary 
     Return: phage codon frequency dictionary 
  
     Comparison to bacterial HEG codon frequency:
@@ -106,6 +106,6 @@ Option 2:
 **Method (Output statistics):**
 
     Output format:
-        Correlation of codon bias of all phage genes (Pearson correlation coefficient) 
-        Phage gene, percent of codons that are similar to host bias, ... (other statistics we have yet to decide)
+        Global correlation of codon bias of all phage genes to bacterial HEGs (Pearson correlation coefficient) 
+        Phage gene, correlation of codon bias between phage gene and bacterial HEGs (Pearson correlation coefficient)
     Return: out.txt containing info above
