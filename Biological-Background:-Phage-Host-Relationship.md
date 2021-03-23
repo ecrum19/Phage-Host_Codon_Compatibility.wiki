@@ -21,3 +21,5 @@ The phage-host codon compatibility pipeline aims to offer an accessible tool tha
 2015 12:164. 
 
 3. Edwards RA, McNair K, Faust K, Raes J, Dutilh BE. Computational approaches to predict bacteriophage-host relationships. FEMS Microbiol Rev. 2016 Mar;40(2):258-72. 
+
+4. Hilterbrand, A, J Saelens, and C Putonti. CBDB: The codon bias database. BMC Bioinformatics. 2012 13(62):1-7.
