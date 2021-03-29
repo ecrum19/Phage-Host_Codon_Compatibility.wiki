@@ -14,17 +14,17 @@ Existing tool details: https://github.com/BrianDehlinger/DCB-Dynamic-Codon-Biase
 
 ### Proposed Solution
 **User Inputs:**
-* Bacterial Nucleotide/Assembly NCBI Database Accession
-* Phage Nucleotide/Assembly NCBI Database Accession
+* Bacterial CDS nucleotide fasta file
+* Phage CDS nucleotide fasta file
 
 **Workflow Overview:**
 
 ![PHCC_workFlow](https://user-images.githubusercontent.com/49316983/112046986-ae066f80-8b1a-11eb-8250-fca86352af6b.png)
 
 **Pipeline Steps:**
-1. Pull the fasta CDS nucleotide sequence of the designated bacteria and phage from NCBI 
-2. Run the bacterial genome through the existing [Bacteria Codon Bias web tool](http://www.cbdb.info/))
-3. Calculate each phage gene's codon bias
+1. Parse the fasta CDS nucleotide sequence of the designated bacteria and phage from NCBI 
+2. Determine the bacterial codon bias (from HEGs) (via methods from [Bacteria Codon Bias web tool](http://www.cbdb.info/))
+3. Calculate each phage gene's codon bias (compared to the HEG codon bias of bacteria)
 4. Compare global phage and bacterial codon biases via Pearson Correlation Coefficient:
 
 > ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/435a23c499a2450f0752112e69a9b808336a7cce)
@@ -35,6 +35,8 @@ Existing tool details: https://github.com/BrianDehlinger/DCB-Dynamic-Codon-Biase
 ### Dependencies:
 
 **Linux OS**
+
+**DIAMOND** (determine bacterial HEGs)
 
 **Python3 with:**
 
@@ -61,10 +63,10 @@ Option 1:
 Option 2:
 
     Flag: phage and bacterial bias correlation 
-    Args: bacterial genome file or accession + phage genome file or accession 
+    Args: bacterial genome file + phage genome file
 
 
-**Method (Obtaining + Trimming phage input genome):**
+**Method (Opening + Trimming phage input genome):**
 
     Obtain phage genome via biopython Entrez.fetch() -- (if accession input) 
         Read in fasta – if seq file 
