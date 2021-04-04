@@ -111,3 +111,11 @@ Option 2:
         Global correlation of codon bias of all phage genes to bacterial HEGs (Pearson correlation coefficient) 
         Phage gene, correlation of codon bias between phage gene and bacterial HEGs (Pearson correlation coefficient)
     Return: out.txt containing info above
+
+
+***
+
+
+**Tool Citations:**
+
+1. Buchfink B, Xie C, Huson DH. Fast and sensitive protein alignment using DIAMOND. Nat Methods. 2015 Jan;12(1):59-60.
