@@ -25,7 +25,7 @@ Existing tool details: https://github.com/BrianDehlinger/DCB-Dynamic-Codon-Biase
 1. Parse the fasta CDS nucleotide sequence of the designated bacteria and phage from NCBI 
 2. Determine the bacterial codon bias (from HEGs) (via methods from [Bacteria Codon Bias web tool](http://www.cbdb.info/))
 3. Calculate each phage gene's codon bias (compared to the HEG codon bias of bacteria)
-4. Compare global phage and bacterial codon biases via Pearson Correlation Coefficient:
+4. Compare global phage and bacterial codon biases via Pearson Correlation Coefficient (via SciPy):
 
 > ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/435a23c499a2450f0752112e69a9b808336a7cce)
 
@@ -43,8 +43,7 @@ Existing tool details: https://github.com/BrianDehlinger/DCB-Dynamic-Codon-Biase
     Biopython: https://biopython.org/
     Pandas: https://pandas.pydata.org/
     NumPy: https://www.numpy.org/
-    Prodigal: https://github.com/hyattpd/Prodigal/wiki/installation (prokaryotic protein-coding gene prediction)
-    BeautifulSoup4: https://www.crummy.com/software/BeautifulSoup/bs4/doc/#installing-beautiful-soup (tool used for CDS fasta file fetching)
+    SciPy: https://docs.scipy.org/
     flask: http://flask.pocoo.org/ (used to integrate tool with online interface)
     flask-bootstrap installable via pip3 install flask-bootstrap (used to integrate tool with online interface)
     requests module installable via pip3 install requests (used to integrate tool with online interface)
@@ -55,15 +54,15 @@ Existing tool details: https://github.com/BrianDehlinger/DCB-Dynamic-Codon-Biase
 
 **User inputs:**
 
-Option 1:
+Input 1:
 
-    Flag: bacterial codon bias only 
+    Flag: "-s" or "--subject" 
     Arg: bacterial genome file or accession 
 
-Option 2:
+Input 2:
 
-    Flag: phage and bacterial bias correlation 
-    Args: bacterial genome file + phage genome file
+    Flag: "-q" or "--query"
+    Args: phage genome file or accession
 
 
 **Method (Opening + Trimming phage input genome):**
@@ -90,8 +89,8 @@ Option 2:
     Return: phage codon frequency dictionary 
  
     Comparison to bacterial HEG codon frequency:
-        Compare phage codon frequency to bacterial HEG frequencies 
-    Return: (data structure containing differences) 
+        Compare phage codon frequency to bacterial HEG frequencies via the .pearsonr() method within the Scipy.stats package
+    Return: Global correlation coefficient
 
  
 **Method (Calculate various statistics about codon correlations):**
